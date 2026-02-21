@@ -12,8 +12,6 @@ I also strongly recommend changing the language mode of VSCode to "JSON With Com
 
 ## Custom Files
 MTFO should create a folder called "Custom" in the same directory where you store your datablocks. If for some reason you do not see this folder, then create one named "Custom". Launch the game once with ARA installed. Afterwards, a subfolder in the Custom folder called "AdditionalRundownAdvancements" and subfolder "LevelLayout" will auto-generate along with the following template file:
-
-Full template:
 ```jsonc
 {
   "MainLevelLayout": 0,
