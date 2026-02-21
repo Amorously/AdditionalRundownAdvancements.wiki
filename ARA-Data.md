@@ -23,13 +23,14 @@ Prevent any vanilla-spawned items from being added to the elevator cargo.
 List of ItemDataBlock IDs to be added to the elevator cargo.
 - Type: uint[]
 
+</details>
+<br>
+
 **SetupWorldEventObjectOnAllTerminals**
 Add a world event object on *every* (normal) terminal in the level. This would allow you to use events such as Type 21 on any terminal.\
 Each WE object is formatted like this `WE_ARA_Term_X_Y_Z_W`. Where **X** is the dimension index, **Y** is the layer type, **Z** is the local index, and **W** is the instance index. Example: ``WE_ARA_Term_0_0_0_0`` would get the first terminal in (Dimension 0, Layer 0, Zone 0). Reactor terminals are formatted slightly differently: ``WE_ARA_Term_X_Y_Z_Reactor``. SpecificTerminals are not included.
 - Type: bool
 - Default: false
-
-</details>
 
 <details>
   <summary><b>Zones (expand)</b></summary>
