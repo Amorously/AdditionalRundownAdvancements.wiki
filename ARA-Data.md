@@ -24,7 +24,6 @@ List of ItemDataBlock IDs to be added to the elevator cargo.
 - Type: uint[]
 
 </details>
-<br>
 
 **SetupWorldEventObjectOnAllTerminals**
 Add a world event object on *every* (normal) terminal in the level. This would allow you to use events such as Type 21 on any terminal.\
