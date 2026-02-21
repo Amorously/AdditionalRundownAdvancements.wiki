@@ -84,6 +84,12 @@ Prevent any vanilla-spawned items from being added to the elevator cargo.
 List of ItemDataBlock IDs to be added to the elevator cargo.
 - Type: uint[]
 
+**SetupWorldEventObjectOnAllTerminals**
+Add a world event object on *every* (normal) terminal in the level. This would allow you to use events such as Type 21 on any terminal.\
+Each WE object is formatted like this `WE_ARA_Term_X_Y_Z_W`. Where **X** is the dimension index, **Y** is the layer type, **Z** is the local index, and **W** is the instance index. Example: ``WE_ARA_Term_0_0_0_0`` would get the first terminal in (Dimension 0, Layer 0, Zone 0). Reactor terminals are formatted slightly differently: ``WE_ARA_Term_X_Y_Z_Reactor``. SpecificTerminals are not included.
+- Type: bool
+- Default: false
+
 </details>
 
 <details>
@@ -94,14 +100,8 @@ List of ItemDataBlock IDs to be added to the elevator cargo.
 Per zone, fairly self-explanatory I hope.
 - Type: ZoneCustomData[]
 
-**SetupWorldEventObjectOnAllTerminals**
-Add a world event object on *every* (normal) terminal in the level. This would allow you to use events such as Type 21 on any terminal.\
-Each WE object is formatted like this `WE_ARA_X_Y_Z_W`. Where **X** is the dimension index, **Y** is the layer type, **Z** is the local index, and **W** is the instance index. Example: ``WE_ARA_0_0_0_0`` would get the first terminal in (Dimension 0, Layer 0, Zone 0). Reactor terminals are formatted slightly differently: ``WE_ARA_X_Y_Z_Reactor``. SpecificTerminals are not included.
-- Type: bool
-- Default: false
-
 **HibernateSpawnAligns**
-An array of Vector3 positions for static bosses (ex. Megamom). Note that the EnemyGroup as to have the correct SpawnPlacementType to use each spawn align. 
+An array of Vector3 positions for static bosses (ex. Megamom). Note that the EnemyGroup has to have the correct SpawnPlacementType to use its corresponding indexed spawn align. You're probably better off using a world event object, though. 
 - Type: Vector3[]
 
 **EnemySpawnPoints**
@@ -109,11 +109,11 @@ An array of Vector3 positions for SurvivalWaveSettings with an m_survivalWaveSpa
 - Type: Vector3[]
 
 **BioscanSpawnPoints**
-An array of Vector3 positions for static bioscans. Fairly redundant with [ECPC](thunderstore.io/c/gtfo/p/Inas07/ExtraChainedPuzzleCustomization/).
+An array of Vector3 positions for static bioscans. Somewhat redundant with [ECPC](thunderstore.io/c/gtfo/p/Inas07/ExtraChainedPuzzleCustomization/).
 - Type: Vector3[]
 
 **ForceGeneratorClusterMarkers**
-Attempt to force generator clusters to spawn. Credits: [punmba](https://discord.com/channels/782438773690597389/783918553626836992/1407177782093414490).
+Attempts to force generator clusters to spawn. Credits: [punmba](https://discord.com/channels/782438773690597389/783918553626836992/1407177782093414490).
 - Type: bool
 - Default: false
 
@@ -128,7 +128,7 @@ Per custom WE object, fairly self-explanatory I hope.
 - Type: WE_ObjectCustomData[]
 
 **WorldEventObjectFilter**
-The semi-unique key for the WE object, required.
+The semi-unique key for the WE object, required. If multiple WE objects share the same name, one will be randomly selected between them. 
 - Type: string
 
 **AreaIndex**
@@ -136,12 +136,12 @@ The area index of the WE object, required. Area A = 0 and so on.
 - Type: int
 
 **UseExistingFilterInArea**
-If there is already an existing WE object in the same area, you may add ARA functionality to it. Example: WE_SpecificTerminal PrefabOverrides.
+If there is already an existing WE object in the same area, you may add ARA functionality to it. Example: WE_SpecificTerminal PrefabOverrides or nav mesh bypassing.
 - Type: bool
 - Default: false
 
 **UseRandomPosition**
-Select a random point on nav mesh and use that for the WE object Position.
+Select a random point on nav mesh and use that for the WE object Position. 
 - Type: bool
 - Default: false
 
@@ -174,11 +174,11 @@ Optional. A <u>[dictionary](https://gtfo-modding.gitbook.io/wiki/reference/datab
   - WE_CollisionTrigger: (Not yet implemented.)
   - WE_LookatTrigger: (Not yet implemented.)
   - WE_InteractTrigger: (Not yet implemented.)
-  - WE_SpecificTerminal: Not necessary for SpecificTermials, use this for PrefabOverrides.
+  - WE_SpecificTerminal: Not necessary for SpecificTermials, use this for PrefabOverrides and nav mesh bypassing.
   - WE_SpecificPickup: Not necesary for SpecificPickups, use this nav mesh bypassing and EventsOnPickup.
 
 **PrefabOverride**
-The prefab to change to override a SpecificTerminal to. Is complex-dependent!
+The prefab to change to override a SpecificTerminal to. Is complex-dependent! LGTuner multicomplexing can bypass this.
 - Type: TerminalPrefab (enum)
 - Default: None
 - Accepted Values:
@@ -193,7 +193,7 @@ The prefab to change to override a SpecificTerminal to. Is complex-dependent!
   - GardensShelf
 
 **EventsOnPickup**
-Events to execute on the item being picked up. Events only execute once. Note that you should probably condition these events, as right now late join players can re-trigger these events.
+Events to execute on the item being picked up. Events only execute once. Note that you should probably condition these events. For now, late join players can re-trigger these events.
 - Type: List<WardenObjectiveEventData>
 
 **NavMarkerType**
