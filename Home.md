@@ -267,7 +267,7 @@ In your corresponding LevelLayoutDataBlock, add the following to your zone block
    "ChainedPuzzle": 0,
    "WorldEventObjectFilter": "",
    "EventsOnScanDone": []
- },
+ }
 ]
 ```
 To activate the WECP, we need to execute a Type 22 warden event.
@@ -550,16 +550,16 @@ Animation triggers are a type of world event object used to play animations and 
   "WorldEventObjectFilter": ""
 }
 ```
-(This is subject to change in a future update.) In ARA, WE_AnimationTrigger components cannot currently toggle groups of objects or play animations. The WorldEventAnimationFilter field is required and will create a separate world event object with the given filter. I recommend creating unique names for these.\
-Use the animation filter when executing a Type 15 warden event. 
+(This is subject to change in a future update.) In ARA, WE_AnimationTrigger components cannot currently toggle groups of objects or play animations. The WorldEventAnimationFilter field is required and will create a separate world event object with the given filter. I recommend creating unique names for these.
 ```json
 "Components": {
   "WE_AnimationTrigger": {
-      "WorldEventAnimationFilter": "",
-      "PlayResetOnStartup": false,
-      "ActivationMode": true
+    "WorldEventAnimationFilter": "",
+    "PlayResetOnStartup": false,
+    "ActivationMode": true
   }
 }
 ```
+- Use WorldEventAnimationFilter when executing a Type 15 warden event, required. 
 - PlayResetOnStartup is only relevant if ActivationMode is false. This will disable the source world event object on elevator drop if PlayResetOnStartup is true. 
 - ActivationMode controls how the Enabled field in a Type 15 warden event affects the object. When ActivationMode is true, setting Enabled to true enables the source object (and false disables it). When ActivationMode is false, setting Enabled to true disables the source object (and false enables it).
