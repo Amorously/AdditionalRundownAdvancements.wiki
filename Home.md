@@ -26,6 +26,7 @@ Welcome to the AdditionalRundownAdvancements wiki! ARA enables rundown developer
           "AreaIndex": 0,
           "UseExistingFilterInArea": false,
           "UseRandomPosition": false,
+          "RandomPositions": [],
           "Position": {
             "x": 0.0,
             "y": 0.0,
@@ -165,9 +166,34 @@ If there is an existing WE object in the same area (i.e. built into the geo), yo
 - Default: false
 
 **UseRandomPosition**\
-Select a random point on the nav mesh and use that for the Position field. 
+If there are no entries in RandomPositions, select a random point on the nav mesh and use that for the Position/Rotation/Scale fields. Otherwise randomly select an entry from RandomPosition (see below).
 - Type: bool
 - Default: false
+
+**RandomPositions**\
+If UseRandomPosition is true, randomly select an entry and use that for the Position/Rotation/Scale fields.
+- Type: CustomTransform[]
+```
+[
+  {
+    "Position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    "Rotation": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    "Scale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+    }
+  }
+]
+```
 
 **Position**
 - Type: Vector3
@@ -541,7 +567,7 @@ Determines the logic for how a "consumed" big pickup item is placed in the world
 <br>
 
 
-## WE_AnimationTrigger (WIP)
+## WE_AnimationTrigger
 Animation triggers are a type of world event object used to play animations and toggle groups of GameObjects on or off. Animation triggers do not use 3D colliders, they are activated by a Type 15 warden event. 
 ```json
 {
@@ -550,16 +576,18 @@ Animation triggers are a type of world event object used to play animations and 
   "WorldEventObjectFilter": ""
 }
 ```
-(This is subject to change in a future update.) In ARA, WE_AnimationTrigger components cannot currently toggle groups of objects or play animations. The WorldEventAnimationFilter field is required and will create a separate world event object with the given filter. I recommend creating unique names for these.
+Notes: WE_AnimationTrigger components cannot play animations or reference non-ARA-created objects.
 ```json
 "Components": {
   "WE_AnimationTrigger": {
     "WorldEventAnimationFilter": "",
     "PlayResetOnStartup": false,
-    "ActivationMode": true
+    "ActivationMode": true,
+    "ARAObjectsToActivate": []
   }
 }
 ```
-- Use WorldEventAnimationFilter when executing a Type 15 warden event, required. 
+- WorldEventAnimationFilter is only required if using the component in conjunction with other components (leave it empty, otherwise). This will create a separate world event object with the given filter. I recommend creating unique names for these. 
 - PlayResetOnStartup is only relevant if ActivationMode is false. This will disable the source world event object on elevator drop if PlayResetOnStartup is true. 
 - ActivationMode controls how the Enabled field in a Type 15 warden event affects the object. When ActivationMode is true, setting Enabled to true enables the source object (and false disables it). When ActivationMode is false, setting Enabled to true disables the source object (and false enables it).
+- ARAObjectsToActivate is a array of strings `["A", "B"]`. It only recognizes filters of world event objects created by ARA.
