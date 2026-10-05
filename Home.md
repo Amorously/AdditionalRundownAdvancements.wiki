@@ -68,6 +68,7 @@ The ID of your LevelLayoutDB for the main layer in reality, required. One file p
 
 <details>
   <summary><b>Elevator (expand)</b></summary>
+<br>
 
 **ForceDisableElevatorCargo**\
 Disable the elevator cargo container. For example, prevent the elevator cargo from spawning in a distribute power cells objective. 
@@ -87,6 +88,7 @@ List of custom ItemDB IDs to be added to the elevator cargo.
 
 <details>
   <summary><b>Auto-WorldEvents (expand)</b></summary>
+<br>
 
 **AutoWorldEventObjectPrefix**\
 This field changes the prefix used for automatically-generated world event objects such as lights and terminals, if used. 
@@ -313,6 +315,7 @@ If UseRandomPosition is true, randomly select an entry and use that for the Posi
   
 <details>
   <summary><b>StaticDimensionWorldEvents (expand)</b></summary>
+<br>
 
 **StaticEventsOnTrigger**\
 DimensionDB does not have a field for "EventsOnTrigger" in static dimensions. You can place those definitions in here exactly as you would for LevelLayoutDB, and they will be properly setup in the static dimension. 
@@ -332,7 +335,6 @@ These terminals maintain compatibility with [AWO TerminalSerialLookup (TSL)](htt
 - Type: List[SpecificTerminalSpawnData]
 
 </details>
-  <br>
 
 # Components
 ARA world event components replicate the other types of world event objects that the game utilizes. Note that the Components field is a [dictionary](https://gtfo-modding.gitbook.io/wiki/reference/datablocks#list-array-and-dictionary) (a collection of key objects mapped to value objects); it is structured differently than a list or array. You can add or remove component types as needed, but you can only have one of each key or "component type", per object. If the world event object does not have any components then you may omit the Components field for convenience.
