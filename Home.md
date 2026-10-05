@@ -166,7 +166,7 @@ An array of Vector3 Position/Rotation/Scale fields for invisible walls for playe
 <details>
   <summary><b>(Expand)</b></summary>
 
-```
+```json
 "InvisibleWalls": [
   {
     "Position": {
@@ -274,8 +274,8 @@ If UseRandomPosition is true, randomly select an entry and use that for the Posi
   <summary><b>(Expand)</b></summary>
 <br>
 
-```
-[
+```json
+"RandomPositions": [
   {
     "Position": {
       "x": 0.0,
