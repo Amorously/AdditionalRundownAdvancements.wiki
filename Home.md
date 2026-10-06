@@ -162,7 +162,7 @@ An array of Vector3 positions for static bioscans (example: T-scan paths). Somew
 - Type: Vector3[]
 
 **InvisibleWalls**\
-An array of Vector3 Position/Rotation/Scale fields for invisible walls for players (enemies and projectiles/bullets can still pass through). You can use these to fix softlocks or cheese spots in your layouts without needing to rely solely on custom assets or plugins to fix them.
+An array of Vector3 Position/Rotation/Scale fields for invisible walls for players (enemies and projectiles/bullets can still pass through - aka layer 13). You can use these to fix softlocks or cheese spots in your layouts without needing to rely solely on custom assets or plugins to fix them.
 - Type: CustomTransform[]
 
 <details>
