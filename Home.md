@@ -321,18 +321,73 @@ If UseRandomPosition is true, randomly select an entry and use that for the Posi
 DimensionDB does not have a field for "EventsOnTrigger" in static dimensions. You can place those definitions in here exactly as you would for LevelLayoutDB, and they will be properly setup in the static dimension. 
 - Type: List[WorldEventFromSourceData]
 
+```json
+"StaticEventsOnTrigger": [
+  {
+    "WorldEventTriggerObjectFilter": "",
+    "Type": 0
+  }
+]
+```
+
 **StaticWorldEventChainedPuzzleDatas**\
 DimensionDB does not have a field for "WorldEventChainedPuzzleDatas" in static dimensions. You can place those definitions in here exactly as you would for LevelLayoutDB, and they will be properly setup and traverse correctly in the static dimension. 
 - Type: List[SpecificChainPuzzleSpawnData]
+
+```json
+"StaticWorldEventChainedPuzzleDatas": [
+ {
+   "ChainedPuzzle": 0,
+   "WorldEventObjectFilter": "",
+   "EventsOnScanDone": []
+ }
+]
+```
 
 **StaticSpecificPickupSpawnDatas**\
 DimensionDB does not have a field for "SpecificPickupSpawningDatas" in static dimensions. You can place those definitions in here exactly as you would for LevelLayoutDB, and they will be properly setup and culled correctly in the static dimension. 
 - Type: List[SpecificPickupSpawnData]
 
+```json
+"StaticSpecificPickupSpawnDatas": [
+  {
+    "PickupToSpawn": 0,
+    "WorldEventObjectFilter": ""
+  }
+]
+```
+
 **StaticSpecificTerminalSpawnDatas**\
 DimensionDB does not have a field for "SpecificTerminalSpawnDatas" in static dimensions. You can place those definitions in here exactly as you would for LevelLayoutDB, and they will be properly setup and culled correctly in the static dimension.\
 These terminals maintain compatibility with [AWO TerminalSerialLookup (TSL)](https://github.com/hirnukuono/AdvancedWardenObjective/wiki/Terminal-Serial-Lookup-(TSL)).
 - Type: List[SpecificTerminalSpawnData]
+
+```json
+"StaticSpecificTerminalSpawnDatas": [
+  {
+    "WorldEventObjectFilter": "",
+    "IsWardenObjective": false,
+    "WardenObjectiveChainIndex": 0,
+    "LocalLogFiles": [],
+    "UniqueCommands": [],
+    "StartingStateData": {
+      "StartingState": 0,
+      "UseCustomInfoText": false,
+      "CustomInfoText": 0,
+      "KeepShowingLocalLogCount": false,
+      "AudioEventEnter": 0,
+      "AudioEventExit": 0,
+      "PasswordProtected": false,
+      "PasswordHintText": "Password Required.",
+      "GeneratePassword": false,
+      "PasswordPartCount": 1,
+      "ShowPasswordLength": true,
+      "ShowPasswordPartPositions": false,
+      "TerminalZoneSelectionDatas": []
+    }
+  }
+]
+```
 
 </details>
 
