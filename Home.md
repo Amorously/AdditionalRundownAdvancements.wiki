@@ -256,7 +256,7 @@ If multiple WE objects share the same name, one will be randomly selected betwee
 - Type: string
 
 **InstanceIndex**\
-*Optional.* If the WorldEventObjectFilter is shared among multiple WE Objects, you can use this field to live edit reposition them. Starts at 0; represents the Xth occurrence of the filter. This field is ignored, otherwise, and if only the first occurrence of shared filters will be live edit repositioned.
+*Optional.* If the WorldEventObjectFilter is shared among multiple WE Objects, you can use this field to live edit reposition them. Starts at 0; represents the Xth occurrence of the filter. This field is ignored, otherwise, and only the first occurrence of shared filters will be live edit repositioned.
 - Type: int
 - Default: 0
 
