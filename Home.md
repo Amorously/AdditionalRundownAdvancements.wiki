@@ -26,6 +26,7 @@ Welcome to the AdditionalRundownAdvancements wiki! ARA enables rundown developer
       "WorldEventObjects": [
         {
           "WorldEventObjectFilter": "",
+          "InstanceIndex": 0,
           "AreaIndex": 0,
           "UseExistingFilterInArea": false,
           "UseRandomPosition": false,
@@ -250,16 +251,22 @@ An array of `WE_ObjectCustomData` blocks.
 - Type: WE_ObjectCustomData[]
 
 **WorldEventObjectFilter**\
-A semi-unique string key for the world event object, required.\
-If multiple world event objects share the same name, one will be randomly selected between them when queried. This has some limitations with LiveEdit mid-level and the WE_AnimationTrigger component. But can be useful for randomization with something like spawnpoints. 
+*Required.* A semi-unique string key for the world event object.\
+If multiple WE objects share the same name, one will be randomly selected between them when queried. This can be useful for randomization with something like spawnpoints. 
 - Type: string
 
-**AreaIndex**\
-The area index of the world event object, recommended but not required. Area A = 0, and so on. -1 will infer the area index based on the Position field. 
+**InstanceIndex**\
+*Optional.* If the WorldEventObjectFilter is shared among multiple WE Objects, you can use this field to live edit reposition them. Starts at 0; represents the Xth occurrence of the filter. This field is ignored, otherwise, and if only the first occurrence of shared filters will be live edit repositioned.
 - Type: int
+- Default: 0
+
+**AreaIndex**\
+*Required.* The area index of the world event object. Area A = 0, and so on. -1 will infer the area index based on the Position field. 
+- Type: int
+- Default: 0
 
 **UseExistingFilterInArea**\
-If there is an existing WE object in the same area (i.e. built into the geo), you may add ARA functionality to it. Example: WE_SpecificTerminal PrefabOverrides or nav mesh bypassing. You may also rotate and scale these objects, but you cannot reposition them. It is not recommended to add ARA components other than WE_SpecificTerminal or WE_SpecificPickup to these objects. 
+If there is an existing WE object in the same area (i.e. built into the geo), you may add ARA functionality to it. Example: WE_SpecificTerminal's PrefabOverrides or nav mesh bypassing. You may also rotate and scale these objects, but you cannot reposition them. It is not recommended to add ARA components other than WE_SpecificTerminal or WE_SpecificPickup to these objects. 
 - Type: bool
 - Default: false
 
@@ -269,7 +276,7 @@ If there are no entries in RandomPositions, select a random point on the nav mes
 - Default: false
 
 **RandomPositions**\
-If UseRandomPosition is true, randomly select an entry and use that for the Position/Rotation/Scale fields.
+If UseRandomPosition is true, randomly select an entry in the array and use that for the Position/Rotation/Scale fields.
 - Type: CustomTransform[]
 
 <details>
@@ -1051,7 +1058,7 @@ Animation triggers are a type of world event object used to play animations and 
 - The WorldEventAnimationFilter field is only required if using the WE_AnimationTrigger component in conjunction with other components (leave it empty, otherwise). This will create a separate world event object with the given animation filter. I recommend using unique names for these.
 - PlayResetOnStartup is only relevant if "ActivationMode" is false. This will disable the source world event object on elevator drop if "PlayResetOnStartup" is true. 
 - The ActivationMode field controls how the Enabled field in a Type 15 warden event affects the object. When "ActivationMode" is true, setting Enabled to true enables the source object (and false disables it). When "ActivationMode" is false, setting Enabled to true disables the source object (and false enables it).
-- ARAObjectsToActivate is an array of strings `["A", "B"]`. It currently only recognizes filters of world event objects and invisible walls created by ARA.
+- ARAObjectsToActivate is an array of strings `["A", "B"]`. It currently only recognizes filters of world event objects and invisible walls created by ARA. If there are any shared fitlers, *all* corresponding WE objects will be used.
 
 Animation triggers do not use 3D colliders, they are instead activated by a Type 15 warden event. 
 ```json
